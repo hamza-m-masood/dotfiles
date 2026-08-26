@@ -33,7 +33,10 @@ yazi/flavors/
 
 # Machine-specific absolute symlinks (would be broken on any other machine)
 iterm2/AppSupport
-raycast/extensions/node_modules
+
+# Raycast extension bundles/cache (compiled, regenerated on every sync — not hand-authored)
+raycast/extensions/
+raycast/node-compile-cache/
 
 # Editor/app backup cruft
 *.bak
