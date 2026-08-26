@@ -1,0 +1,40 @@
+# OS junk
+.DS_Store
+
+# Credentials / secrets
+gcloud/
+gh/hosts.yml
+github-copilot/oauth.json
+github-copilot/*.db
+
+# Browser profile (accidental — contains saved logins, cookies, history)
+nohfvxbm.hamza-masood/
+
+# Build artifacts / dependencies
+**/node_modules/
+
+# Ephemeral session/log/receipt state
+herdr/*.log
+herdr/session.json
+atuin/atuin-receipt.json
+wireshark/recent
+wireshark/recent_common
+nushell/history.txt
+github-copilot/go/
+
+# Vendored/plugin-manager-managed repos (reinstalled by their own tooling, not hand-authored config)
+athame/
+emacs/
+tmux/plugins/tmux/
+tmux/plugins/tmux-continuum/
+tmux/plugins/tmux-resurrect/
+tmux/plugins/tpm/
+yazi/flavors/
+
+# Machine-specific absolute symlinks (would be broken on any other machine)
+iterm2/AppSupport
+raycast/extensions/node_modules
+
+# Editor/app backup cruft
+*.bak
+yazi/yazi.toml-*

@@ -1,0 +1,10 @@
+{
+	"optOut": false,
+	"lastUpdateCheck": 1781781736354,
+	"update": {
+		"latest": "3.10.1",
+		"current": "3.9.2",
+		"type": "minor",
+		"name": "@docusaurus/core"
+	}
+}

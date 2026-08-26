@@ -1,0 +1,125 @@
+{
+  "profiles" : [
+    {
+      "id" : "905773A2-955D-48CA-8B1E-38E2AE3440ED",
+      "name" : "Default",
+      "workspaces" : [
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/AppIcon.icns",
+              "name" : "Ghostty"
+            }
+          ],
+          "assignAppShortcut" : "opt+p",
+          "display" : "Built-in Retina Display",
+          "id" : "20F37311-CF09-4D46-9EBC-2EFB80825697",
+          "name" : "terminal",
+          "shortcut" : "opt+f",
+          "symbolIconName" : "macwindow"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "app.zen-browser.zen",
+              "iconPath" : "/Applications/Zen Browser.app/Contents/Resources/firefox.icns",
+              "name" : "Zen"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "CEDF2684-B759-40F1-851F-5D6931206B3F",
+          "name" : "browser",
+          "shortcut" : "opt+c",
+          "symbolIconName" : "icloud.fill"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "com.tinyspeck.slackmacgap",
+            "iconPath" : "/Applications/Slack.app/Contents/Resources/electron.icns",
+            "name" : "Slack"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.tinyspeck.slackmacgap",
+              "iconPath" : "/Applications/Slack.app/Contents/Resources/electron.icns",
+              "name" : "Slack"
+            }
+          ],
+          "display" : "C32JG5x",
+          "id" : "F8617477-2992-4C51-9AC0-A16F7A3F6DBB",
+          "name" : "slack",
+          "shortcut" : "opt+s",
+          "symbolIconName" : "text.bubble"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "md.obsidian",
+            "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
+            "name" : "Obsidian"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "md.obsidian",
+              "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
+              "name" : "Obsidian"
+            }
+          ],
+          "display" : "C32JG5x",
+          "id" : "D511A87D-34B2-4C1B-BA6F-9B6769F92167",
+          "name" : "notes",
+          "shortcut" : "opt+d"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "us.zoom.xos",
+            "iconPath" : "/Applications/zoom.us.app/Contents/Resources/ZPLogo.icns",
+            "name" : "zoom.us"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "us.zoom.xos",
+              "iconPath" : "/Applications/zoom.us.app/Contents/Resources/ZPLogo.icns",
+              "name" : "zoom.us"
+            }
+          ],
+          "display" : "C32JG5x",
+          "id" : "AB1370F9-6A7C-4892-83EE-1E0F585D64DF",
+          "name" : "zoom",
+          "shortcut" : "opt+z"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Code"
+            }
+          ],
+          "display" : "C32JG5x",
+          "id" : "1115CF14-FACD-4FF7-98BE-CE9B7DE440EB",
+          "name" : "vscode",
+          "shortcut" : "opt+v"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "com.microsoft.Outlook",
+            "iconPath" : "/Applications/Microsoft Outlook.app/Contents/Resources/Outlook.icns",
+            "name" : "Microsoft Outlook"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.microsoft.Outlook",
+              "iconPath" : "/Applications/Microsoft Outlook.app/Contents/Resources/Outlook.icns",
+              "name" : "Microsoft Outlook"
+            }
+          ],
+          "display" : "C32JG5x",
+          "id" : "7757B48F-DDDB-4C85-8D2C-7C4F23EDD82A",
+          "name" : "email",
+          "shortcut" : "opt+e"
+        }
+      ]
+    }
+  ]
+}

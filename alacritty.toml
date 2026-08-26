@@ -1,0 +1,19 @@
+[font]
+size = 20
+
+  [font.normal]
+  family = "Iosevka Nerd Font"
+
+[window]
+decorations = "buttonless"
+
+[[keyboard.bindings]]
+key = "Right"
+mods = "Alt"
+chars = "\u001bF"
+
+[[keyboard.bindings]]
+key = "Left"
+mods = "Alt"
+chars = "\u001bB"
+

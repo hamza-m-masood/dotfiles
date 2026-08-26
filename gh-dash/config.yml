@@ -1,0 +1,125 @@
+prSections:
+  - title: Pull Requests
+    filters: is:open
+  - title: My Pull Requests
+    filters: is:open author:@me
+  - title: Needs My Review
+    filters: is:open review-requested:@me
+  - title: Involved
+    filters: is:open involves:@me -author:@me
+issuesSections:
+  - title: All Issues
+    filters: is:open
+  - title: My Issues
+    filters: is:open author:@me
+  - title: Assigned
+    filters: is:open assignee:@me
+  - title: Involved
+    filters: is:open involves:@me -author:@me
+notificationsSections:
+  - title: All
+    filters: ""
+  - title: Current Repo
+    filters: ""
+  - title: Created
+    filters: reason:author
+  - title: Participating
+    filters: reason:participating
+  - title: Mentioned
+    filters: reason:mention
+  - title: Review Requested
+    filters: reason:review-requested
+  - title: Assigned
+    filters: reason:assign
+  - title: Subscribed
+    filters: reason:subscribed
+  - title: Team Mentioned
+    filters: reason:team-mention
+repo:
+  branchesRefetchIntervalSeconds: 30
+  prsRefetchIntervalSeconds: 60
+defaults:
+  preview:
+    open: false
+    width: 0.70
+  prsLimit: 20
+  prApproveComment: LGTM
+  issuesLimit: 20
+  notificationsLimit: 20
+  view: prs
+  layout:
+    prs:
+      updatedAt:
+        width: 5
+      createdAt:
+        width: 5
+      repo:
+        width: 20
+      author:
+        width: 15
+      authorIcon:
+        hidden: false
+      assignees:
+        width: 20
+        hidden: true
+      base:
+        width: 15
+        hidden: true
+      lines:
+        width: 15
+    issues:
+      updatedAt:
+        width: 5
+      createdAt:
+        width: 5
+      repo:
+        width: 15
+      creator:
+        width: 10
+      creatorIcon:
+        hidden: false
+      assignees:
+        width: 20
+        hidden: true
+  refetchIntervalMinutes: 30
+keybindings:
+  universal:
+    - key: g
+      name: lazygit
+      command: >
+        cd {{.RepoPath}}; lazygit
+  prs:
+    - key: C
+      name: code review opencode
+      command: >
+        tmux new-window -n "PR-{{.PrNumber}}" 
+        bash -lc "wt switch pr:{{.PrNumber}} -x \"opencode -m github-copilot/claude-sonnet-4.6 --prompt '@code-reviewer: review-pr-for-this-branch'\""
+    - key: r
+      name: code review octo
+      command: cd {{.RepoPath}} && tmux new-window -n "PR-{{.PrNumber}}" -- nvim -c "silent Octo pr edit {{.PrNumber}}"
+  issues:
+    # - key: C
+    #   name: issue work opencode
+    #   command: >
+    #     tmux new-window -n "ISSUE-{{.IssueNumber}}"
+    #     bash -lc "wt switch -c {{.IssueNumber}} -x \"opencode --prompt 'I am working on issue #{{.IssueNumber}} from the {{.RepoName}} repo. Fetch the issue details using gh, analyze it, and implement a fix. Steps: 1. Run gh issue view {{.IssueNumber}} --repo {{.RepoName}} to understand the issue 2. Investigate the relevant code, templates, and values 3. Implement the fix following project conventions in AGENTS.md 4. Add or update unit tests 5. Run the relevant tests to verify 6. Run linting to check for issues 7. Commit using the format fix(chart): description 8. Push the branch and open a draft PR referencing issue #{{.IssueNumber}}'\""
+    - key: C
+      name: issue work opencode
+      command: >
+        tmux new-window -n "ISSUE-{{.IssueNumber}}"
+        bash -lc "(wt switch -c {{.IssueNumber}} -x \"opencode -m github-copilot/claude-sonnet-4.6 --prompt 'I am working on issue #{{.IssueNumber}} from the {{.RepoName}} repo. Fetch the issue details using gh, analyze it, and implement a fix. Steps: 1. Run gh issue view {{.IssueNumber}} --repo {{.RepoName}} to understand the issue 2. Investigate the relevant code, templates, and values 3. Implement the fix following project conventions in AGENTS.md 4. Add or update unit tests 5. Run the relevant tests to verify 6. Run linting to check for issues 7. Commit using the format fix(chart): description 8. Push the branch and open a draft PR referencing issue #{{.IssueNumber}}'\" 2>/dev/null || wt switch {{.IssueNumber}} -x \"opencode -m github-copilot/claude-sonnet-4.6 --prompt 'I am working on issue #{{.IssueNumber}} from the {{.RepoName}} repo. Fetch the issue details using gh, analyze it, and implement a fix. Steps: 1. Run gh issue view {{.IssueNumber}} --repo {{.RepoName}} to understand the issue 2. Investigate the relevant code, templates, and values 3. Implement the fix following project conventions in AGENTS.md 4. Add or update unit tests 5. Run the relevant tests to verify 6. Run linting to check for issues 7. Commit using the format fix(chart): description 8. Push the branch and open a draft PR referencing issue #{{.IssueNumber}}'\")"
+
+repoPaths:
+  camunda/camunda-platform-helm: ~/projects/camunda/distribution/camunda-platform-helm
+theme:
+  ui:
+    sectionsShowCount: true
+    table:
+      showSeparator: true
+      compact: false
+pager:
+  diff: "diffnav"
+confirmQuit: false
+showAuthorIcons: true
+smartFilteringAtLaunch: true
+includeReadNotifications: true

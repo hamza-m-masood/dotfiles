@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+yabai -m config layout bsp
+yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+sudo yabai --load-sa
+# Override yabai layout
+yabai -m config layout float
+# global settings
+yabai -m config window_shadow float
+#mouse
+#yabai -m config focus_follows_mouse autoraise
+yabai -m window_animation_duration 0.0
+# disable specific apps
+yabai -m rule --add app="^System Settings$" manage=off
+yabai -m rule --add app="^System Preferences$" manage=off
+yabai -m rule --add app="^Calculator$" manage=off
+yabai -m rule --add app="^Karabiner-Elements$" manage=off
+yabai -m rule --add app="^QuickTime Player$" manage=off
+yabai -m rule --add app="^Finder$" manage=off
+echo "yabai configuration loaded.."

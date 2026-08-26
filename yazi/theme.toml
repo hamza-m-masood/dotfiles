@@ -1,0 +1,4 @@
+# theme.toml
+[flavor]
+use = "catppuccin-mocha"
+
