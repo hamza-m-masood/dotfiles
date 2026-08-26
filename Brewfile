@@ -1,4 +1,5 @@
 tap "hashicorp/tap"
+tap "docker/tap"
 
 brew "atuin"
 brew "awscli"
@@ -44,5 +45,22 @@ brew "openjdk"
 brew "rosa-cli"
 brew "starship"
 brew "syncthing"
+brew "tmux"
+brew "worktrunk"
+brew "yazi"
 brew "yq"
+brew "zoxide"
+brew "zsh-autosuggestions"
+brew "zsh-vi-mode"
+brew "hashicorp/tap/vault"
 brew "hashicorp/tap/terraform"
+
+cask "copilot-cli"
+cask "docker/tap/sbx"
+cask "drawio"
+cask "ghostty"
+cask "inkscape"
+cask "meld"
+
+# workmux (https://github.com/raine/workmux) has no Homebrew formula/cask;
+# installed as a prebuilt binary from its GitHub releases into ~/.local/bin.
