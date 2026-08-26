@@ -34,6 +34,7 @@ brew "helm-ls"
 brew "jq"
 brew "k9s"
 brew "kind"
+brew "kubectl"
 brew "kubectx"
 brew "kustomize"
 brew "lazydocker"
@@ -64,3 +65,6 @@ cask "meld"
 
 # workmux (https://github.com/raine/workmux) has no Homebrew formula/cask;
 # installed as a prebuilt binary from its GitHub releases into ~/.local/bin.
+
+# kubech (https://github.com/DevOpsHiveHQ/kubech) has no Homebrew formula/cask;
+# installed by cloning the repo to ~/.kubech (~/.zshrc sources it from there).
