@@ -75,8 +75,21 @@ inner.horizontal = 0
 inner.vertical =   0
 outer.left =       0
 outer.bottom =     0
-outer.top =        0
 outer.right =      0
+
+# outer.top reserves room for sketchybar (height=38, topmost=window, so it
+# paints over windows instead of being avoided by them).
+#
+# The built-in display already reserves 38px at the top for the notch, which
+# happens to match the bar height exactly, so it needs no extra gap. External
+# displays report a visibleFrame with no top inset at all (the menu bar is set
+# to auto-hide: NSGlobalDomain _HIHideMenuBar = 1), so tiling starts at y=0 and
+# the bar covers the top of every window there. The 38 default fixes that, and
+# also covers any future external monitor.
+#
+# If menu-bar auto-hiding is ever turned off, external displays gain a ~24px
+# menu bar inset of their own and this default should drop to 14.
+outer.top = [{ monitor.'built-in' = 0 }, 38]
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes

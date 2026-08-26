@@ -21,6 +21,7 @@ wireshark/recent
 wireshark/recent_common
 nushell/history.txt
 github-copilot/go/
+sketchybar/.caffeine.pid
 
 # Vendored/plugin-manager-managed repos (reinstalled by their own tooling, not hand-authored config)
 athame/
