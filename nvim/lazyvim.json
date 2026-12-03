@@ -14,6 +14,7 @@
     "lazyvim.plugins.extras.lang.markdown",
     "lazyvim.plugins.extras.lang.tailwind",
     "lazyvim.plugins.extras.lang.terraform",
+    "lazyvim.plugins.extras.lang.tex",
     "lazyvim.plugins.extras.util.octo"
   ],
   "install_version": 7,

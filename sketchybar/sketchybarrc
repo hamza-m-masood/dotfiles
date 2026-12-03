@@ -57,6 +57,11 @@ sketchybar --add item clock right \
            --add item battery right \
            --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
            --subscribe battery system_woke power_source_change \
+           --add item ram right \
+           --set ram icon= update_freq=5 script="$PLUGIN_DIR/ram.sh" \
+           --add bracket system ram \
+           --set system background.color=0x30ffffff background.corner_radius=5 \
+           background.height=26 background.drawing=on \
            --add item caffeine right \
            --set caffeine label.drawing=off script="$PLUGIN_DIR/caffeine.sh" \
            --subscribe caffeine mouse.clicked system_woke \
