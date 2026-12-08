@@ -13,21 +13,21 @@ eval "$(starship init zsh)"
 eval "$(fzf --zsh)"
 
 # path
-export PATH="/Users/hamzamasood/.bin:$PATH"
-export PATH="/Users/hamzamasood/scripts:$PATH"
-export PATH="/Users/hamzamasood/.local/bin:$PATH"
-export PATH="/Users/hamzamasood/.config/emacs/bin:$PATH"
-export GOPATH=/Users/hamzamasood/go
+export PATH="$HOME/.bin:$PATH"
+export PATH="$HOME/scripts:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.config/emacs/bin:$PATH"
+export GOPATH=$HOME/go
 export PATH=$PATH:$GOPATH/bin
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
-export PATH="/Users/hamzamasood/Library/Python/3.9/bin:$PATH"
+export PATH="$HOME/Library/Python/3.9/bin:$PATH"
 export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
-export ATAC_KEY_BINDINGS="/Users/hamzamasood/.config/ATAC/keybindings.toml"
+export ATAC_KEY_BINDINGS="$HOME/.config/ATAC/keybindings.toml"
 # ANTHROPIC_API_KEY is set in a local, untracked file — not committed here
 
 # env vars
-export SECOND_BRAIN="/Users/hamzamasood/Documents/second-brain"
+export SECOND_BRAIN="$HOME/Documents/second-brain"
 export EDITOR='nvim'
 
 # aliases
@@ -49,7 +49,7 @@ alias sed='gsed'
 alias awk='gawk'
 # alias cat='bat'
 alias vcat='cat'
-alias zenv='. /Users/hamzamasood/scripts/zeebe-env.sh'
+alias zenv='. $HOME/scripts/zeebe-env.sh'
 
 # yazi
 function y() {
@@ -84,11 +84,11 @@ source ~/.kubech/kubech
 [[ -f ~/.kubech/completion/kubech.zsh ]] && source ~/.kubech/completion/kubech.zsh
 
 # Google Cloud SDK
-if [ -f '/Users/hamzamasood/Downloads/google-cloud-sdk/path.bash.inc' ]; then
-  source '/Users/hamzamasood/Downloads/google-cloud-sdk/path.zsh.inc'
+if [ -f "$HOME/Downloads/google-cloud-sdk/path.bash.inc" ]; then
+  source "$HOME/Downloads/google-cloud-sdk/path.zsh.inc"
 fi
-if [ -f '/Users/hamzamasood/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then
-  source '/Users/hamzamasood/Downloads/google-cloud-sdk/completion.zsh.inc'
+if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then
+  source "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc"
 fi
 
 # rust
