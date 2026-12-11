@@ -34,8 +34,33 @@ rex.bind("repeat/shift+h", "pane.resize", { amount = 15, direction = "left" })
 rex.bind("ctrl+b>shift+l", "pane.resize", { amount = 15, direction = "right" })
 rex.bind("repeat/shift+l", "pane.resize", { amount = 15, direction = "right" })
 
-rex.bind("ctrl+b>x", "pane.close")
-rex.bind("repeat/x", "pane.close")
+rex.action{
+  name = "close_pane_or_tab",
+  title = "Close Pane (Tab if Last)",
+  run = function(ctx)
+    local view = rex.session.view{}
+    local count = 0
+    for _, w in ipairs(view.windows or {}) do
+      local found, n = false, 0
+      for _, l in ipairs(w.layers or {}) do
+        for _, b in ipairs(l.blocks or {}) do
+          n = n + 1
+          if b.block_id == ctx.block_id then found = true end
+        end
+      end
+      if found then count = n break end
+    end
+    if count <= 1 then
+      rex.client.queue("client.tab.close", {})
+    else
+      rex.client.queue("pane.close", {})
+    end
+  end,
+}
+
+rex.bind("ctrl+b>x", "close_pane_or_tab")
+rex.bind("ctrl+b>c", "client.tab.new")
+rex.bind("repeat/x", "close_pane_or_tab")
 
 rex.bind("ctrl+b>r", "client.config.reload")
 rex.bind("repeat/r", "client.config.reload")

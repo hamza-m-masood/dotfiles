@@ -80,7 +80,7 @@ zvm_after_init() {
 eval "$(zoxide init zsh)"
 
 # kubech
-source ~/.kubech/kubech
+[[ -f ~/.kubech/kubech ]] && source ~/.kubech/kubech
 [[ -f ~/.kubech/completion/kubech.zsh ]] && source ~/.kubech/completion/kubech.zsh
 
 # Google Cloud SDK
@@ -92,7 +92,7 @@ if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then
 fi
 
 # rust
-. "$HOME/.cargo/env"
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # wt
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi

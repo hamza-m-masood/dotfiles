@@ -51,14 +51,6 @@ key-mapping.preset = 'qwerty'
 on-focused-monitor-changed = []
 on-focus-changed = []
 
-# sketchybar: tell the bar which workspace is now focused, so it can
-# highlight the matching workspace item (see ~/.config/sketchybar).
-exec-on-workspace-change = [
-  '/bin/zsh',
-  '-c',
-  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
-]
-
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 # Possible values:
 # - Constant:     gaps.outer.top = 8
@@ -73,19 +65,7 @@ outer.left =       0
 outer.bottom =     0
 outer.right =      0
 
-# outer.top reserves room for sketchybar (height=38, topmost=window, so it
-# paints over windows instead of being avoided by them).
-#
-# The built-in display already reserves 38px at the top for the notch, which
-# happens to match the bar height exactly, so it needs no extra gap. External
-# displays report a visibleFrame with no top inset at all (the menu bar is set
-# to auto-hide: NSGlobalDomain _HIHideMenuBar = 1), so tiling starts at y=0 and
-# the bar covers the top of every window there. The 38 default fixes that, and
-# also covers any future external monitor.
-#
-# If menu-bar auto-hiding is ever turned off, external displays gain a ~24px
-# menu bar inset of their own and this default should drop to 14.
-outer.top = [{ monitor.'built-in' = 0 }, 38]
+outer.top = 0
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -250,6 +230,10 @@ run = "move-node-to-workspace E"
 
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
+run = "move-node-to-workspace B"
+
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
 run = "move-node-to-workspace F"
 
 [[on-window-detected]]
