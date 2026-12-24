@@ -7,6 +7,12 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "icon_theme": "Zed (Default)",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
   "cli_default_open_behavior": "new_window",
   "ensure_final_newline_on_save": false,
   "agent_servers": {
@@ -46,16 +52,22 @@
     "font_family": "Iosevka Nerd Font",
   },
   "agent": {
+    "sandbox_permissions": {
+      "network_hosts": [
+        "raw.githubusercontent.com"
+      ]
+    },
     "dock": "right",
     "default_model": {
+      "effort": "high",
       "provider": "copilot_chat",
-      "model": "claude-opus-4.8",
+      "model": "claude-sonnet-5.5",
       "enable_thinking": true,
     },
     "favorite_models": [],
     "model_parameters": [],
   },
-  "base_keymap": "VSCode",
+  "base_keymap": "Zed",
   "session": {
     "trust_all_worktrees": true,
   },
@@ -64,7 +76,7 @@
   "buffer_font_size": 15,
   "theme": {
     "mode": "system",
-    "light": "One Light",
+    "light": "Gruvbox Light",
     "dark": "Gruvbox Dark",
   },
   "file_types": {

@@ -67,5 +67,17 @@
     "shell": {
       "program": "sh"
     }
+  },
+  {
+    "label": "reveal go module in project panel",
+    "command": "$HOME/.config/zed/scripts/add-go-module.sh",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false,
+    "allow_concurrent_runs": true,
+    "shell": {
+      "program": "sh"
+    }
   }
 ]
